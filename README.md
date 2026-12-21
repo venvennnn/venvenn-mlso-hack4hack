@@ -18,9 +18,11 @@ This trains every model from scratch and uses nothing from `saved/`. It takes ro
 - `output/SuperOver-V21.csv`: V14 blended with LightGBM and a neural net
 - `output/SuperOver-V14.csv`: Bayesian blend (public score 0.4633)
 
-**Quick check (under a minute):** `python run.py --data data --out output --quick` rebuilds both files exactly from the saved final probabilities.
+**Quick check (under a minute):** `python run.py --data data --out output --quick` rebuilds the files exactly from the saved final probabilities.
 
-`run.py` compares each file with the submitted one and says whether they are identical. A different CPU or library version can change a small number of rows when training from scratch.
+`run.py` compares each file with our reference copy and says whether they are identical. A different CPU or library version can change a small number of rows when training from scratch.
+
+**About V21:** the first copy we trained used newer library versions for one step. It differs from the raw-data version on 177 of 30,000 rows. `--quick` also rebuilds that copy as `SuperOver-V21-first.csv`.
 
 ## Method
 1. **Base models** (`src/v10.py`): multinomial models of the match situation with batter, bowler and batter-by-spin effects, updated with the earlier balls visible in each test row's `this_over`.
