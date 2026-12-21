@@ -1,0 +1,7 @@
+__pycache__/
+train.csv
+test.csv
+players.csv
+venues.csv
+teams.csv
+sample_submission.csv
